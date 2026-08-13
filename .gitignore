@@ -1,0 +1,18 @@
+# Local configuration and secrets
+.env
+.env.local
+
+# Local application data — never commit visitor contact details
+portfolio.db
+*.db-journal
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Tooling and OS files
+.DS_Store
+Thumbs.db
+.pytest_cache/

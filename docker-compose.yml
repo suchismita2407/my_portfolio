@@ -1,0 +1,23 @@
+services:
+  portfolio:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      OLLAMA_MODEL: llama3.2:3b
+      CORS_ORIGINS: http://localhost:8000
+      DATABASE_PATH: /app/data/portfolio.db
+    volumes:
+      - portfolio-data:/app/data
+    depends_on:
+      - ollama
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+volumes:
+  portfolio-data:
+  ollama-data:
