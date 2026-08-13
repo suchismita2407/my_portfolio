@@ -2,7 +2,7 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "suchismita-ai-portfolio",
   "main": "src/worker.js",
-  "compatibility_date": "2026-08-14",
+  "compatibility_date": "2026-08-13",
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
@@ -13,7 +13,7 @@
     {
       "binding": "DB",
       "database_name": "portfolio-bookings",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+      "database_id": "d8c52da9-5d27-4718-b35e-6c24f1fb63a7"
     }
   ]
 }
