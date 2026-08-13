@@ -1,0 +1,13 @@
+{
+  "name": "suchismita-ai-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev:cloudflare": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:apply": "wrangler d1 migrations apply portfolio-bookings --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^4.34.0"
+  }
+}

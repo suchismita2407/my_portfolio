@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS booking_requests (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  created_at TEXT NOT NULL,
+  topic TEXT NOT NULL,
+  project_info TEXT NOT NULL DEFAULT '',
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  company TEXT NOT NULL DEFAULT ''
+);

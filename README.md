@@ -59,6 +59,19 @@ docker compose exec ollama ollama pull llama3.2:latest
 
 Open [http://localhost:8000](http://localhost:8000). Docker volumes retain Ollama model files and booking data across restarts.
 
+## Free Cloudflare deployment
+
+The repository includes a production deployment path that does **not** need Ollama, Docker or a paid server. A Cloudflare Worker serves the portfolio assets, runs the API and uses Cloudflare Workers AI with the hosted `@cf/meta/llama-3.2-3b-instruct` model. The free plan includes a daily Workers AI allowance; see Cloudflare's current pricing before deployment.
+
+1. Create a free Cloudflare account and install Node.js 20+.
+2. Run `npm install`, then `npx wrangler login`.
+3. Create booking storage: `npx wrangler d1 create portfolio-bookings`.
+4. Copy the returned `database_id` into `wrangler.jsonc` in place of `REPLACE_WITH_D1_DATABASE_ID`.
+5. Apply the schema: `npx wrangler d1 migrations apply portfolio-bookings --remote`.
+6. Deploy: `npm run deploy`.
+
+The deploy command prints a public `workers.dev` URL you can share. The live assistant continues to be CV-grounded; the Worker routes common experience questions directly to the approved knowledge layer and sends open questions to Cloudflare's hosted Llama model.
+
 ## Configuration
 
 Copy `.env.example` and set these values for your environment:
